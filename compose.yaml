@@ -1,0 +1,32 @@
+name: tp-visitas
+
+services:
+  web:
+    build: ./app
+    image: tp-visitas-web:1.0
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    env_file: .env
+    environment:
+      DB_HOST: db
+      PGTZ: America/Argentina/Buenos_Aires
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16.16
+    env_file: .env
+    volumes:
+      - datos_pg:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  datos_pg:
