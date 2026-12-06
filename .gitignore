@@ -1,0 +1,15 @@
+# Variables locales
+.env
+
+# Archivos de backup
+backups/*.sql
+backups/*.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
